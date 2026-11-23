@@ -112,7 +112,7 @@ let W=100000,GN=200;const GS=500,R=Math.random,COL=['#ff4d6d','#ffa94d','#ffd43b
 const NAMES=['Luna','Zeta','Pixel','Nova','Toro','Kiwi','Rayo','Mango','Orbit','Bruno','Sol','Neo','Yuki','Chispa','Blob','Fénix','Coco','Dino','Gato','Lobo','Nube','Pepe','Rex','Tito','Zorro'];
 const rc=()=>COL[R()*COL.length|0],rm=m=>Math.sqrt(m)*10,esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const grid=new Array(GN*GN);
-const flying=[],rq=[];const SPL=1.4;let MAXC=32,ready=false,SM=40,SENS=4,stopOn=false,lineOn=true,gridOn=true,spec=false,DENS=2,uz=1,gc=3,players=[],me,botP=null,active,time=0,mx=0,my=0,smx=0,smy=0,lkId=0,rebind=null;
+const flying=[],rq=[];const SPL=2.2,MT=45;let MAXC=32,ready=false,SM=40,SENS=4,stopOn=false,lineOn=true,gridOn=true,spec=false,DENS=2,uz=1,gc=3,players=[],me,botP=null,active,time=0,mx=0,my=0,smx=0,smy=0,lkId=0,rebind=null;
 const cam={x:W/2,y:W/2,z:1};
 let keys={spawn:'KeyB',switch:'KeyQ',ds:'KeyE',ts:'KeyR',qs:'KeyT',st:'KeyX'};
 try{Object.assign(keys,JSON.parse(localStorage.getItem('mbkeys')||'{}'))}catch(e){}
@@ -154,33 +154,33 @@ function move(p,dt){p.cells=p.cells.filter(q=>!q.dead);const gc=center(p);
  for(let i=0;i<cs.length;i++)for(let j=i+1;j<cs.length;j++){
   const a=cs[i],b=cs[j];if(a.dead||b.dead)continue;const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01,ra=rm(a.m),rb=rm(b.m);
   if(a.mt>time||b.mt>time){if(d<ra+rb){const o=(ra+rb-d)*Math.min(1,dt*6)*.5,ux=dx/d,uy=dy/d;a.x-=ux*o;a.y-=uy*o;b.x+=ux*o;b.y+=uy*o}}
-  else if(d<Math.max(ra,rb)*.9){const big=a.m>=b.m?a:b,sm2=big===a?b:a,amt=Math.min(sm2.m,(sm2.m*1.5+4)*dt),gg=1-Math.exp(-4*dt);big.m+=amt;sm2.m-=amt;sm2.x+=(big.x-sm2.x)*gg;sm2.y+=(big.y-sm2.y)*gg;if(sm2.m<=.5){big.m+=sm2.m;sm2.dead=true}}else{const ux=dx/d,uy=dy/d,pl=Math.min(d,(25+(ra+rb)*.12)*dt),t=a.m+b.m;a.x+=ux*pl*b.m/t;a.y+=uy*pl*b.m/t;b.x-=ux*pl*a.m/t;b.y-=uy*pl*a.m/t}
+  else if(d<Math.max(ra,rb)*.9){const big=a.m>=b.m?a:b,sm2=big===a?b:a,amt=Math.min(sm2.m,(sm2.m*4+10)*dt),gg=1-Math.exp(-10*dt);big.m+=amt;sm2.m-=amt;sm2.x+=(big.x-sm2.x)*gg;sm2.y+=(big.y-sm2.y)*gg;if(sm2.m<=.5){big.m+=sm2.m;sm2.dead=true}}else{const ux=dx/d,uy=dy/d,pl=Math.min(d,(25+(ra+rb)*.12)*dt),t=a.m+b.m;a.x+=ux*pl*b.m/t;a.y+=uy*pl*b.m/t;b.x-=ux*pl*a.m/t;b.y-=uy*pl*a.m/t}
  }
  for(const c of cs){const L=c.lk;if(!L||L.t<=time||c.dead)continue;
   const sp=(c.x-L.ox)*L.ux+(c.y-L.oy)*L.uy;c.x=L.ox+L.ux*sp;c.y=L.oy+L.uy*sp;
   let a=c.vx*L.ux+c.vy*L.uy;c.vx=L.ux*a;c.vy=L.uy*a;a=c.mx*L.ux+c.my*L.uy;c.mx=L.ux*a;c.my=L.uy*a}
 }
 function spb(p,c){if(!p.own)return 1;const n=p.cells.length;let mm=0;for(const q of p.cells)if(q.m>mm)mm=q.m;
- const small=n>1&&mm>0?(1-Math.sqrt(c.m/mm))*.4:0;
- return(c.mt>time?1.3:1)*(1+Math.min(.1,(n-1)*.01))*(1+small)}
+ const small=n>1&&mm>0?(1-Math.sqrt(c.m/mm))*.8:0;
+ return(c.mt>time?1.6:1)*(1+Math.min(.1,(n-1)*.01))*(1+small)}
 function split(p){
  if(!p||p.dead)return;const c0=center(p),dx=p.tx-c0.x,dy=p.ty-c0.y,d=Math.hypot(dx,dy)||1;
- for(const c of p.cells.slice()){if(c.m<36||p.cells.length>=MAXC)continue;const ex=p.tx-c.x,ey=p.ty-c.y,ed=Math.hypot(ex,ey)||1,mt=time+45;c.m/=2;c.mt=mt;
+ for(const c of p.cells.slice()){if(c.m<36||p.cells.length>=MAXC)continue;const ex=p.tx-c.x,ey=p.ty-c.y,ed=Math.hypot(ex,ey)||1,mt=time+MT;c.m/=2;c.mt=mt;
   p.cells.push({x:c.x,y:c.y,m:c.m,vx:ex/ed*(260+rm(c.m)*1.6)*SPL,vy:ey/ed*(260+rm(c.m)*1.6)*SPL,mt,mx:0,my:0,dr:rm(c.m)})}
 }
-function msplit(p,n){split(p);for(let i=1;i<n;i++)setTimeout(()=>split(p),i*90)}function dsplit(p){msplit(p,2)}
+function msplit(p,n){split(p);for(let i=1;i<n;i++)setTimeout(()=>split(p),i*35)}function dsplit(p){msplit(p,2)}
 function msplitLine(p,n){
  if(!p||p.dead)return;const c0=center(p),raw=(p===active||$('both').checked);
  const tx=raw?cam.x+(mx-CW/2)/cam.z:p.tx,ty=raw?cam.y+(my-CH/2)/cam.z:p.ty;
  let dx=tx-c0.x,dy=ty-c0.y,d=Math.hypot(dx,dy);if(d<1){dx=1;dy=0;d=1}
- const ux=dx/d,uy=dy/d,sid=++lkId,gap=.09,end=time+(n-1)*gap+1;
+ const ux=dx/d,uy=dy/d,sid=++lkId,gap=.035,end=time+(n-1)*gap+1;
  p.sq=[];for(let i=0;i<n;i++)p.sq.push({t:time+i*gap,ux,uy,sid,end});runSq(p)}
 function runSq(p){while(p.sq&&p.sq.length&&p.sq[0].t<=time)splitLine(p,p.sq.shift())}
 function splitLine(p,s){
  if(p.dead)return;
  for(const c of p.cells.slice()){if(c.dead||c.m<36||p.cells.length>=MAXC)continue;
   let L=c.lk&&c.lk.sid===s.sid?c.lk:null;if(!L)L=c.lk={ox:c.x,oy:c.y,ux:s.ux,uy:s.uy,sid:s.sid,t:0};L.t=s.end;
-  const mt=time+45;c.m/=2;c.mt=mt;const v=(260+rm(c.m)*1.6)*SPL;
+  const mt=time+MT;c.m/=2;c.mt=mt;const v=(260+rm(c.m)*1.6)*SPL;
   p.cells.push({x:c.x,y:c.y,m:c.m,vx:s.ux*v,vy:s.uy*v,mt,mx:0,my:0,dr:rm(c.m),lk:L})}}
 function eject(p){
  if(!p||p.dead)return;
@@ -201,7 +201,7 @@ function eatAll(){
   for(let gy=gi(c.y-r);gy<=gi(c.y+r);gy++)for(let gx=gi(c.x-r);gx<=gi(c.x+r);gx++){const b=pop(gx,gy);
    for(let i=b.length-1;i>=0;i--){const f=b[i];if(f.ow===p&&f.ot>time)continue;if(Math.abs(f.x-c.x)<r&&Math.abs(f.y-c.y)<r&&Math.hypot(f.x-c.x,f.y-c.y)<r){c.m+=f.e?f.m:(p.ai?14*AIG:12);if(!f.e)rq.push([gx,gy,time+45]);b[i]=b[b.length-1];b.pop()}}}}}
  for(const p of players){if(p.dead)continue;for(const c of p.cells.slice()){if(c.m<VM*1.15)continue;const full=p.cells.length>=MAXC,r=rm(c.m);for(const v of viruses){if(Math.hypot(c.x-v.x,c.y-v.y)<r-v.r*.25){if(full)c.m+=50;else burst(p,c);relocV(v);break}}}}
- for(const p of players){if(p.dead)continue;for(const c of p.cells.slice()){if(c.m>=499000&&p.cells.length<MAXC){c.m/=2;const a=R()*6.28;c.mt=time+45;c.vx=Math.cos(a)*-300;c.vy=Math.sin(a)*-300;p.cells.push({x:c.x,y:c.y,m:c.m,vx:Math.cos(a)*500,vy:Math.sin(a)*500,mt:time+45,mx:0,my:0,dr:rm(c.m)})}}}
+ for(const p of players){if(p.dead)continue;for(const c of p.cells.slice()){if(c.m>=499000&&p.cells.length<MAXC){c.m/=2;const a=R()*6.28;c.mt=time+MT;c.vx=Math.cos(a)*-300;c.vy=Math.sin(a)*-300;p.cells.push({x:c.x,y:c.y,m:c.m,vx:Math.cos(a)*500,vy:Math.sin(a)*500,mt:time+MT,mx:0,my:0,dr:rm(c.m)})}}}
  const al=players.filter(p=>!p.dead);
  for(const a of al)for(const b of al){if(a===b)continue;
   for(const ca of a.cells){if(ca.dead)continue;for(const cb of b.cells){if(cb.dead||ca.m<=cb.m*1.25)continue;
@@ -258,7 +258,7 @@ function draw(){
   const r=Math.max(c.dr,(p.own?5:3)/cam.z);if(c.x+r<vx0||c.x-r>vx1||c.y+r<vy0||c.y-r>vy1)continue;
   g.fillStyle=p.color;g.beginPath();g.arc(c.x,c.y,r,0,6.3);g.fill();const im=p===me?skinMe:(p===botP?skinBot:null);if(im){g.save();g.beginPath();g.arc(c.x,c.y,r,0,6.3);g.clip();g.drawImage(im,c.x-r,c.y-r,r*2,r*2);g.restore()}
   g.strokeStyle='rgba(0,0,0,.25)';g.lineWidth=Math.max(2,r*.07);g.stroke();
-  if(p.own&&p.cells.length>1){const left=c.mt-time;g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=Math.max(r*.05,2/cam.z);g.beginPath();if(left>0)g.arc(c.x,c.y,r*.84,-1.5708,-1.5708+6.2832*(1-left/45));else g.arc(c.x,c.y,r*.84,0,6.2832);g.stroke()}
+  if(p.own&&p.cells.length>1){const left=c.mt-time;g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=Math.max(r*.05,2/cam.z);g.beginPath();if(left>0)g.arc(c.x,c.y,r*.84,-1.5708,-1.5708+6.2832*(1-left/MT));else g.arc(c.x,c.y,r*.84,0,6.2832);g.stroke()}
   if(p.own){g.save();g.strokeStyle=p===active?'#fff':'#ffffffaa';g.lineWidth=3/cam.z;if(p!==active)g.setLineDash([8/cam.z,6/cam.z]);
    g.beginPath();g.arc(c.x,c.y,r+5/cam.z,0,6.3);g.stroke();g.restore()}
   if(r*cam.z>14){const fs=Math.max(12,r*.42);g.font='700 '+fs+'px system-ui,sans-serif';g.lineWidth=fs*.15;g.strokeStyle='rgba(0,0,0,.6)';g.fillStyle='#fff';
@@ -360,7 +360,7 @@ function relocV(v){const q=near(cam,1500,9000);v.x=q[0];v.y=q[1];v.vx=v.vy=0;v.f
 function feedV(v,f){const sp=Math.hypot(f.vx,f.vy)||1,ux=f.vx/sp,uy=f.vy/sp;v.vx+=ux*600;v.vy+=uy*600;v.fed+=f.m;if(v.fed>=100){v.fed-=100;if(viruses.length<60)viruses.push({x:v.x+ux*v.r*1.2,y:v.y+uy*v.r*1.2,r:v.r,m:VM,vx:ux*1800,vy:uy*1800,fed:0})}}
 function virStep(dt){const k=Math.pow(.03,dt);for(const v of viruses){if(!v.vx&&!v.vy)continue;v.x=Math.max(v.r,Math.min(W-v.r,v.x+v.vx*dt));v.y=Math.max(v.r,Math.min(W-v.r,v.y+v.vy*dt));v.vx*=k;v.vy*=k;if(Math.hypot(v.vx,v.vy)<5)v.vx=v.vy=0}}
 function fillV(n){viruses.length=0;for(let i=0;i<n;i++){const q=near(cam,500,9000);viruses.push({x:q[0],y:q[1],r:100,m:VM,vx:0,vy:0,fed:0})}}fillV(12);
-function burst(p,c){const k=Math.min(8,MAXC+1-p.cells.length);if(k<2)return;const m=c.m/k,mt=time+45;c.m=m;c.mt=mt+R()*2;let a=R()*6.28;c.vx=Math.cos(a)*900;c.vy=Math.sin(a)*900;for(let i=1;i<k;i++){a=R()*6.28;p.cells.push({x:c.x,y:c.y,m,vx:Math.cos(a)*900,vy:Math.sin(a)*900,mt:mt+R()*2,mx:0,my:0,dr:rm(m)})}}
+function burst(p,c){const k=Math.min(8,MAXC+1-p.cells.length);if(k<2)return;const m=c.m/k,mt=time+MT;c.m=m;c.mt=mt+R()*2;let a=R()*6.28;c.vx=Math.cos(a)*900;c.vy=Math.sin(a)*900;for(let i=1;i<k;i++){a=R()*6.28;p.cells.push({x:c.x,y:c.y,m,vx:Math.cos(a)*900,vy:Math.sin(a)*900,mt:mt+R()*2,mx:0,my:0,dr:rm(m)})}}
 const virImg=new Image();let virOk=false;virImg.onload=()=>{virOk=true};virImg.src='https://one.sigmally.com/assets/images/viruses/2-min.png';
 function drawVirus(v){const R0=Math.max(v.r,3/cam.z);if(virOk){const z=R0*2.1;g.drawImage(virImg,v.x-z/2,v.y-z/2,z,z);return}
  const n=28;g.beginPath();for(let i=0;i<n*2;i++){const a=i/(n*2)*6.2832,r=i%2?R0*.9:R0*1.1;g[i?'lineTo':'moveTo'](v.x+Math.cos(a)*r,v.y+Math.sin(a)*r)}g.closePath();g.fillStyle='#33d33b';g.fill();g.lineWidth=Math.max(3,R0*.06);g.strokeStyle='#1c8a22';g.stroke()}
