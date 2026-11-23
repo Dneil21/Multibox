@@ -90,7 +90,7 @@ body.menu #mm{display:none!important}
 <canvas id="mm"></canvas>
 <div id="bt" class="p"><aside id="btside"><div class="brand">AGAR MULTIBOX</div><div class="nav active" data-tab="kb"><span class="ico">⌨</span>Teclado</div><div class="nav" data-tab="ms"><span class="ico">🖱</span>Ratón</div><div class="nav" data-tab="av"><span class="ico">⚙</span>Avanzado</div></aside>
 <section id="btmain"><div id="bth"><b>CONTROLES</b><button id="btm">×</button></div>
-<div class="tab on" id="tab-kb"><div id="btb"><label>Multibox Name <input id="bn" maxlength="14" placeholder="Bot"></label><label>Respawn <input id="kSpawn" class="k" readonly></label><label>Control de Multibox <input id="kSwitch" class="k" readonly></label><label>Doble split <input id="kDs" class="k" readonly></label><label>Triple split <input id="kTs" class="k" readonly></label><label>Cuádruple split <input id="kQs" class="k" readonly></label><label>Bolitas por zona <input id="fc" type="number" min="1" max="2000" step="1" value="2" style="width:84px"></label><label>Mapa <select id="mp"><option value="5000">5000</option><option value="20000">20000</option><option value="60000">60000</option><option value="100000" selected>100000</option></select></label><label>Zoom <input id="zs" type="range" min="-8" max="1.6" step="0.01" value="0" style="width:120px"></label><label>Masa inicial <input id="sm" type="number" min="20" max="500000" step="50" value="40" style="width:84px"></label><label>Máx. células <input id="mc" type="number" min="16" max="64" step="1" value="32" style="width:84px"></label><label>Crecimiento bots <input id="ag" type="range" min="0" max="3" step="0.1" value="1" style="width:120px"></label><label>Masa máx. bots <input id="am" type="number" min="100" max="500000" step="500" value="6000" style="width:84px"></label><label>Pinchos <input id="vi" type="checkbox" checked></label><label>Líneas <input id="ln" type="checkbox" checked></label><label>Red <input id="rd" type="checkbox" checked></label><label>Stop (quieto) <input id="stp" type="checkbox"></label><label>Tecla Stop <input id="kSt" class="k" readonly></label><label>Sensibilidad <input id="se" type="range" min="2" max="20" step="1" value="4" style="width:120px"></label></div></div>
+<div class="tab on" id="tab-kb"><div id="btb"><label>Multibox Name <input id="bn" maxlength="14" placeholder="Bot"></label><label>Respawn <input id="kSpawn" class="k" readonly></label><label>Control de Multibox <input id="kSwitch" class="k" readonly></label><label>Doble split <input id="kDs" class="k" readonly></label><label>Triple split <input id="kTs" class="k" readonly></label><label>Cuádruple split <input id="kQs" class="k" readonly></label><label>Bolitas por zona <input id="fc" type="number" min="1" max="2000" step="1" value="2" style="width:84px"></label><label>Mapa <select id="mp"><option value="5000">5000</option><option value="20000">20000</option><option value="60000">60000</option><option value="100000" selected>100000</option></select></label><label>Zoom <input id="zs" type="range" min="-8" max="1.6" step="0.01" value="0" style="width:120px"></label><label>Masa inicial <input id="sm" type="number" min="20" max="500000" step="50" value="40" style="width:84px"></label><label>Máx. células <input id="mc" type="number" min="16" max="64" step="1" value="32" style="width:84px"></label><label>Crecimiento bots <input id="ag" type="range" min="0" max="3" step="0.1" value="1" style="width:120px"></label><label>Masa máx. bots <input id="am" type="number" min="100" max="500000" step="500" value="6000" style="width:84px"></label><label>Pinchos <input id="vi" type="checkbox" checked></label><label>Líneas <input id="ln" type="checkbox" checked></label><label>Red <input id="rd" type="checkbox" checked></label><label>Stop (quieto) <input id="stp" type="checkbox"></label><label>Tecla Stop <input id="kSt" class="k" readonly></label><label>Sensibilidad <input id="se" type="range" min="2" max="20" step="1" value="14" style="width:120px"></label></div></div>
 <div class="tab" id="tab-ms"><h3 class="mzh">Controles del ratón</h3><p class="mzp">Haz clic en un botón del ratón y elige su acción.</p>
 <div class="mzw"><div class="mza">
 <div class="co coc" data-t="C">Centro<small id="mlC">Ninguna</small></div><div class="co col" data-t="L">Izquierda<small id="mlL">Ninguna</small></div><div class="co cor" data-t="R">Derecha<small id="mlR">Ninguna</small></div><div class="co cof" data-t="F">Adelante<small id="mlF">Ninguna</small></div><div class="co cob" data-t="B">Atrás<small id="mlB">Ninguna</small></div>
@@ -112,7 +112,7 @@ let W=100000,GN=200;const GS=500,R=Math.random,COL=['#ff4d6d','#ffa94d','#ffd43b
 const NAMES=['Luna','Zeta','Pixel','Nova','Toro','Kiwi','Rayo','Mango','Orbit','Bruno','Sol','Neo','Yuki','Chispa','Blob','Fénix','Coco','Dino','Gato','Lobo','Nube','Pepe','Rex','Tito','Zorro'];
 const rc=()=>COL[R()*COL.length|0],rm=m=>Math.sqrt(m)*10,esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const grid=new Array(GN*GN);
-const flying=[],rq=[];const SPL=2.2,MT=45;let MAXC=32,ready=false,SM=40,SENS=4,stopOn=false,lineOn=true,gridOn=true,spec=false,DENS=2,uz=1,gc=3,players=[],me,botP=null,active,time=0,mx=0,my=0,smx=0,smy=0,lkId=0,rebind=null;
+const flying=[],rq=[];const SPL=2.2,MT=45;let MAXC=32,ready=false,SM=40,SENS=14,stopOn=false,lineOn=true,gridOn=true,spec=false,DENS=2,uz=1,gc=3,players=[],me,botP=null,active,time=0,mx=0,my=0,smx=0,smy=0,lkId=0,rebind=null;
 const cam={x:W/2,y:W/2,z:1};
 let keys={spawn:'KeyB',switch:'KeyQ',ds:'KeyE',ts:'KeyR',qs:'KeyT',st:'KeyX'};
 try{Object.assign(keys,JSON.parse(localStorage.getItem('mbkeys')||'{}'))}catch(e){}
@@ -146,7 +146,7 @@ function move(p,dt){p.cells=p.cells.filter(q=>!q.dead);const gc=center(p);
   const r=rm(c.m),dx=p.tx-c.x,dy=p.ty-c.y,d=Math.hypot(dx,dy)||1,sp=1050*Math.pow(c.m,-.19)*spb(p,c)*(p.ai?Math.min(1,d/(r*.8)):sstep((d*cam.z-6)/(Math.min(CW,CH)*.3-6))),gx0=gc.x-c.x,gy0=gc.y-c.y,gd=Math.hypot(gx0,gy0),gp=gd>1&&p.cells.length>1&&!(c.lk&&c.lk.t>time)?Math.min(gd*.5,150):0;
   const sm=Math.min(1,dt*SENS);c.mx+=((p.hold||(c.lk&&c.lk.t>time)?0:dx/d*sp)+gx0/(gd||1)*gp-c.mx)*sm;c.my+=((p.hold||(c.lk&&c.lk.t>time)?0:dy/d*sp)+gy0/(gd||1)*gp-c.my)*sm;c.x+=(c.mx+c.vx)*dt;c.y+=(c.my+c.vy)*dt;
   const k=Math.pow(.02,dt);c.vx*=k;c.vy*=k;
-  if(c.m>10000)c.m-=c.m*(.002+Math.min(.03,c.m/2e6))*dt;
+  if(c.m>100)c.m-=c.m*(.002+(c.m>10000?Math.min(.03,c.m/2e6):0))*dt;
   
   c.x=Math.max(r,Math.min(W-r,c.x));c.y=Math.max(r,Math.min(W-r,c.y));
  }
@@ -184,11 +184,13 @@ function splitLine(p,s){
   p.cells.push({x:c.x,y:c.y,m:c.m,vx:s.ux*v,vy:s.uy*v,mt,mx:0,my:0,dr:rm(c.m),lk:L})}}
 function eject(p){
  if(!p||p.dead)return;
- if(time-(p.ejT||0)<.05)return;p.ejT=time;
- for(const c of p.cells){const em=Math.min(500,Math.max(80,Math.round(c.m*.04)));if(c.m<Math.max(160,em*2))continue;c.m-=em;
-  const ex=p.tx-c.x,ey=p.ty-c.y,a=Math.atan2(ey,ex)+(R()-.5)*.2,ux=Math.cos(a),uy=Math.sin(a),cr=rm(c.m),r=cr+Math.sqrt(em)*3.2,sp=900+R()*550+cr*3.4;
-  flying.push({x:c.x+ux*r+(R()-.5)*8,y:c.y+uy*r+(R()-.5)*8,m:em,c:p.color,vx:ux*sp,vy:uy*sp,ow:p,t0:time})}
+ if(time-(p.ejT||0)<.034)return;p.ejT=time;
+ for(const c of p.cells){if(c.m<35+18)continue;c.m-=18;
+  const ex=p.tx-c.x,ey=p.ty-c.y,a=Math.atan2(ey,ex)+(R()-.5)*.05,ux=Math.cos(a),uy=Math.sin(a),cr=rm(c.m),sp=1750+R()*120;
+  flying.push({x:c.x+ux*cr,y:c.y+uy*cr,m:15,c:p.color,vx:ux*sp+c.mx*.3,vy:uy*sp+c.my*.3,ow:p,t0:time})}
 }
+let wI=0;function wHold(on){clearInterval(wI);if(on){eject(active);wI=setInterval(()=>eject(active),34)}}
+addEventListener('keyup',e=>{if(e.code==='KeyW')wHold(false)});addEventListener('blur',()=>wHold(false));
 function die(p){
  p.dead=true;p.cells=[];
  if(p.ai){p.rt=3;return}
@@ -216,7 +218,7 @@ function flyStep(dt){
   {let hv=false;for(const v of viruses){if(Math.hypot(f.x-v.x,f.y-v.y)<v.r){feedV(v,f);hv=true;break}}if(hv){flying.splice(i,1);continue}}
   if(Math.hypot(f.vx,f.vy)<40){flying.splice(i,1);addF({x:f.x,y:f.y,m:f.m,c:f.c,e:1,ow:f.ow,ot:0});continue}
   let eaten=false;
-  for(const p of players){if(p.dead||(p===f.ow&&time<f.t0+.45)||p.last>=499990)continue;for(const c of p.cells){const r=rm(c.m);if(Math.abs(f.x-c.x)<r&&Math.abs(f.y-c.y)<r&&Math.hypot(f.x-c.x,f.y-c.y)<r){c.m+=f.m;eaten=true;break}}if(eaten)break}
+  for(const p of players){if(p.dead||(p===f.ow&&time<f.t0+.2)||p.last>=499990)continue;for(const c of p.cells){const r=rm(c.m);if(Math.abs(f.x-c.x)<r&&Math.abs(f.y-c.y)<r&&Math.hypot(f.x-c.x,f.y-c.y)<r){c.m+=f.m;eaten=true;break}}if(eaten)break}
   if(eaten)flying.splice(i,1);
  }
 }
@@ -228,7 +230,7 @@ function upd(dt){
   if(p.ai){const c=center(p);if(Math.hypot(c.x-cam.x,c.y-cam.y)>8000){spawn(p);continue}think(p,dt)}
   else if(p===active||both){p.tx=wx;p.ty=wy}
   else{const c=center(p);p.tx=c.x;p.ty=c.y}
-  if(p.ai&&AIG>0)for(const c of p.cells)c.m+=(10+c.m*.03)*AIG*dt;p.hold=!!p.stopped;runSq(p);move(p,dt);for(const c of p.cells)c.dr+=(rm(c.m)-c.dr)*Math.min(1,dt*7);
+  if(p.ai&&AIG>0)for(const c of p.cells)c.m+=(10+c.m*.03)*AIG*dt;p.hold=!!p.stopped;runSq(p);move(p,dt);for(const c of p.cells)c.dr+=(rm(c.m)-c.dr)*Math.min(1,dt*11);
  }
  flyStep(dt);virStep(dt);eatAll();for(const v of viruses)if(Math.hypot(v.x-cam.x,v.y-cam.y)>11000)relocV(v);
  if(!active.dead){const c=center(active),au=autoZoom(active),z=(uz=Math.max(minZ()/au,Math.min(uz,5)),Math.max(minZ(),Math.min(3,au*uz))),k=Math.min(1,dt*8),f=fitC(c);
@@ -294,7 +296,7 @@ function save(){try{localStorage.setItem('mbkeys',JSON.stringify(keys))}catch(e)
 for(const k in KID){const e=$(KID[k]);e.onclick=()=>{rebind=k;ui()};e.onblur=()=>{rebind=null;ui()}}
 $('bSpawn').onclick=spawnBot;$('bSwitch').onclick=toggle;$('zm').onclick=()=>zoomBy(1/1.25);$('zp').onclick=()=>zoomBy(1.25);
 $('play').onclick=()=>{spec=false;spawn(me);active=me;$('ov').style.display='none'};
-$('tS').onclick=()=>split(active);$('tD').onclick=()=>dsplit(active);$('tW').onclick=()=>eject(active);
+$('tS').onclick=()=>split(active);$('tD').onclick=()=>dsplit(active);$('tW').onpointerdown=e=>{e.preventDefault();wHold(true)};$('tW').onpointerup=$('tW').onpointerleave=$('tW').onpointercancel=()=>wHold(false);
 $('bn').oninput=e=>{if(botP)botP.name=e.target.value.trim()||'Bot'};
 $('fc').onchange=e=>{const q=+e.target.value||150;if(q>2000)toast('Máximo 2000 bolitas por zona (cada zona mide 500x500)');DENS=Math.max(1,Math.min(2000,q));e.target.value=DENS;grid.fill(undefined)};
 document.addEventListener('click',e=>{if(e.target.tagName==='BUTTON')e.target.blur()});
@@ -311,7 +313,7 @@ addEventListener('keydown',e=>{
  else if(e.code===keys.switch)toggle();
  else if(e.code===keys.ds)msplit(active,2);else if(e.code===keys.ts)msplitLine(active,3);else if(e.code===keys.qs)msplitLine(active,4);else if(e.code===keys.st){active.stopped=!active.stopped;$('stp').checked=!!active.stopped}
  else if(e.code==='Equal'||e.code==='NumpadAdd')zoomBy(1.15);else if(e.code==='Minus'||e.code==='NumpadSubtract')zoomBy(1/1.15);else if(e.code==='Space')split(active);
- else if(e.code==='KeyW')eject(active);
+ else if(e.code==='KeyW'){if(!e.repeat)wHold(true)}
  else return;
  e.preventDefault();
 });
@@ -351,7 +353,7 @@ fileEl.onchange=()=>{const f=fileEl.files[0];fileEl.value='';if(f)loadSkin(f,u=>
 $('spec').onclick=()=>{if(!me.dead||(botP&&!botP.dead))return toast('Solo puedes espectar cuando no estás jugando');spec=true;hideMenu();toast('Modo espectador · Esc: menú')};
 $('clrSk').onclick=()=>{setSkin('me',null);setSkin('bot',null)};
 try{const s=JSON.parse(localStorage.getItem('mbskin')||'{}');if(s.me)setSkin('me',s.me);if(s.bot)setSkin('bot',s.bot)}catch(e){}
-function drawEj(f){const er=Math.max(Math.sqrt(f.m)*3.2,6.5/cam.z);g.fillStyle=f.c;g.beginPath();g.arc(f.x,f.y,er,0,6.3);g.fill();g.lineWidth=er*.2;g.strokeStyle='rgba(0,0,0,.35)';g.stroke();g.beginPath();g.arc(f.x-er*.3,f.y-er*.3,er*.2,0,6.3);g.fillStyle='rgba(255,255,255,.45)';g.fill()}
+function drawEj(f){const er=Math.max(Math.sqrt(f.m)*6.5,5/cam.z);g.fillStyle=f.c;g.beginPath();g.arc(f.x,f.y,er,0,6.3);g.fill();g.lineWidth=er*.2;g.strokeStyle='rgba(0,0,0,.35)';g.stroke();g.beginPath();g.arc(f.x-er*.3,f.y-er*.3,er*.2,0,6.3);g.fillStyle='rgba(255,255,255,.45)';g.fill()}
 const mn=$('menu');for(let i=0;i<14;i++){const d=document.createElement('div'),s=24+R()*80;d.className='bub';d.style.cssText='width:'+s+'px;height:'+s+'px;left:'+R()*100+'%;background:'+rc()+';animation-duration:'+(12+R()*18)+'s;animation-delay:-'+R()*20+'s';mn.insertBefore(d,mn.firstChild)}
 let pd=0;cv.addEventListener('touchmove',e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pd)zoomBy(d/pd);pd=d}},{passive:true});cv.addEventListener('touchend',()=>{pd=0});
 function extent(p){let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const q of p.cells){const r=q.dr||rm(q.m);a=Math.min(a,q.x-r);b=Math.max(b,q.x+r);c=Math.min(c,q.y-r);d=Math.max(d,q.y+r)}return Math.max(1,b-a,d-c)}
@@ -414,7 +416,7 @@ $('mzClr').onclick=()=>{mAs[mSel]='';mSave();mRender();$('mzSt').textContent='Ac
 $('mzRst').onclick=()=>{MK.forEach(k=>mAs[k]='');mSave();mRender();$('mzSt').textContent='Configuración restablecida.'};
 $('mzSave').onclick=()=>{$('mzSt').textContent=mSave()?'Configuración guardada en este navegador.':'No se pudo guardar en este navegador.'};
 function mAct(a){const p=active;if(a==='ds')msplit(p,2);else if(a==='ts')msplitLine(p,3);else if(a==='qs')msplitLine(p,4);else if(a==='sp')split(p);else if(a==='ej')eject(p);else if(a==='zi')zoomBy(1.25);else if(a==='zo')zoomBy(1/1.25)}
-cv.addEventListener('mousedown',e=>{if(menuOpen||$('bt').classList.contains('open'))return;const a=mAs[MB[e.button]];if(e.button!==0)e.preventDefault();if(!a)return;e.preventDefault();mAct(a);if(a==='ej'){clearInterval(ejI);ejI=setInterval(()=>eject(active),60)}});
+cv.addEventListener('mousedown',e=>{if(menuOpen||$('bt').classList.contains('open'))return;const a=mAs[MB[e.button]];if(e.button!==0)e.preventDefault();if(!a)return;e.preventDefault();mAct(a);if(a==='ej'){clearInterval(ejI);ejI=setInterval(()=>eject(active),34)}});
 addEventListener('mouseup',()=>clearInterval(ejI));
 cv.addEventListener('mouseup',e=>{if(e.button>2)e.preventDefault()});cv.addEventListener('auxclick',e=>e.preventDefault());cv.addEventListener('contextmenu',e=>e.preventDefault());
 mRender();
