@@ -94,7 +94,7 @@ body.menu #mnBar{display:none!important}#mnBar{top:calc(env(safe-area-inset-top,
 <canvas id="mm"></canvas>
 <div id="bt" class="p"><aside id="btside"><div class="brand">AGAR MULTIBOX</div><div class="nav active" data-tab="kb"><span class="ico">⌨</span>Teclado</div><div class="nav" data-tab="ms"><span class="ico">🖱</span>Ratón</div><div class="nav" data-tab="av"><span class="ico">👾</span>Minions</div><div class="nav" data-tab="ad"><span class="ico">🔒</span>Administrador</div></aside>
 <section id="btmain"><div id="bth"><b>CONTROLES</b><button id="btm">×</button></div>
-<div class="tab on" id="tab-kb"><div id="btb"><label>Multibox Name <input id="bn" maxlength="14" placeholder="Bot"></label><label>Respawn <input id="kSpawn" class="k" readonly></label><label>Control de Multibox <input id="kSwitch" class="k" readonly></label><label>Doble split <input id="kDs" class="k" readonly></label><label>Triple split <input id="kTs" class="k" readonly></label><label>Cuádruple split <input id="kQs" class="k" readonly></label><label>Bolitas por zona <input id="fc" type="number" min="1" max="2000" step="1" value="14" style="width:84px"></label><label>Mapa <select id="mp"><option value="44720" selected>44720 (enorme)</option></select></label><label>Zoom <input id="zs" type="range" min="-8" max="1.6" step="0.01" value="0" style="width:120px"></label><label>Masa inicial <input id="sm" type="number" min="20" max="500000" step="50" value="500" style="width:84px"></label><label>Máx. células <input id="mc" type="number" min="16" max="16" step="1" value="16" style="width:84px"></label><label>Crecimiento bots <input id="ag" type="range" min="0" max="3" step="0.1" value="1" style="width:120px"></label><label>Masa máx. bots <input id="am" type="number" min="100" max="500000" step="500" value="6000" style="width:84px"></label><label>Pinchos <input id="vi" type="checkbox" checked></label><label>Líneas <input id="ln" type="checkbox" checked></label><label>Red <input id="rd" type="checkbox" checked></label><label>Stop (quieto) <input id="stp" type="checkbox"></label><label>Tecla Stop <input id="kSt" class="k" readonly></label><label>Sensibilidad <input id="se" type="range" min="2" max="20" step="1" value="18" style="width:120px"></label></div></div>
+<div class="tab on" id="tab-kb"><div id="btb"><label>Multibox Name <input id="bn" maxlength="14" placeholder="Bot"></label><label>Respawn <input id="kSpawn" class="k" readonly></label><label>Control de Multibox <input id="kSwitch" class="k" readonly></label><label>Doble split <input id="kDs" class="k" readonly></label><label>Triple split <input id="kTs" class="k" readonly></label><label>Cuádruple split <input id="kQs" class="k" readonly></label><label>Bolitas por zona <input id="fc" type="number" min="1" max="2000" step="1" value="14" style="width:84px"></label><label>Mapa <select id="mp"><option value="44720" selected>44720 (enorme)</option></select></label><label>Zoom <input id="zs" type="range" min="-8" max="1.6" step="0.01" value="0" style="width:120px"></label><label>Masa inicial <input id="sm" type="number" min="20" max="10000000" step="50" value="500" style="width:84px"></label><label>Máx. células <input id="mc" type="number" min="16" max="16" step="1" value="16" style="width:84px"></label><label>Crecimiento bots <input id="ag" type="range" min="0" max="3" step="0.1" value="1" style="width:120px"></label><label>Masa máx. bots <input id="am" type="number" min="100" max="500000" step="500" value="6000" style="width:84px"></label><label>Pinchos <input id="vi" type="checkbox" checked></label><label>Líneas <input id="ln" type="checkbox" checked></label><label>Red <input id="rd" type="checkbox" checked></label><label>Stop (quieto) <input id="stp" type="checkbox"></label><label>Tecla Stop <input id="kSt" class="k" readonly></label><label>Sensibilidad <input id="se" type="range" min="2" max="20" step="1" value="18" style="width:120px"></label></div></div>
 <div class="tab" id="tab-ms"><h3 class="mzh">Controles del ratón</h3><p class="mzp">Haz clic en un botón del ratón y elige su acción.</p>
 <div class="mzw"><div class="mza">
 <div class="co coc" data-t="C">Centro<small id="mlC">Ninguna</small></div><div class="co col" data-t="L">Izquierda<small id="mlL">Ninguna</small></div><div class="co cor" data-t="R">Derecha<small id="mlR">Ninguna</small></div><div class="co cof" data-t="F">Adelante<small id="mlF">Ninguna</small></div><div class="co cob" data-t="B">Atrás<small id="mlB">Ninguna</small></div>
@@ -118,7 +118,7 @@ const NAMES=['Luna','Zeta','Pixel','Nova','Toro','Kiwi','Rayo','Mango','Orbit','
 const rc=()=>COL[R()*COL.length|0],rm=m=>Math.sqrt(m)*10,esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const grid=new Array(GN*GN);
 var botPool=[],useBS=true;function pickSk(){return botPool.length?botPool[R()*botPool.length|0]:null}
-const flying=[],rq=[];const SPL=3.2,MT=30;function mtOf(m){return 30+m*.0233}function splitV(m){return 1900+rm(m)*2}function baseSp(m){return 1500*Math.pow(m,-.22)}let MAXC=16,ready=false,SM=500,SENS=18,stopOn=false,lineOn=true,gridOn=true,spec=false,DENS=14,uz=1,gc=3,players=[],me,botP=null,active,time=0,mx=0,my=0,smx=0,smy=0,lkId=0,rebind=null;
+const flying=[],rq=[];const SPL=3.2,MT=30;function mtOf(m){return 30+m*.0233}function splitV(m){return 1900+rm(m)*2}function baseSp(m){return 1500*Math.pow(m,-.22)}const SPLITM=10000000,MSGAP=.012,MSLOCK=.45,MSBOOST=1.55;let MAXC=16,ready=false,SM=500,SENS=18,stopOn=false,lineOn=true,gridOn=true,spec=false,DENS=14,uz=1,gc=3,players=[],me,botP=null,active,time=0,mx=0,my=0,smx=0,smy=0,lkId=0,rebind=null;
 const cam={x:W/2,y:W/2,z:1};
 let keys={spawn:'KeyB',switch:'KeyQ',ds:'KeyE',ts:'KeyR',qs:'KeyT',st:'KeyX'};
 try{Object.assign(keys,JSON.parse(localStorage.getItem('mbkeys')||'{}'))}catch(e){}
@@ -131,7 +131,7 @@ function addF(f){pop(gi(f.x),gi(f.y)).push(f)}
 function near(ref,a,b){const t=R()*6.283,d=a+R()*(b-a);return[Math.max(100,Math.min(W-100,ref.x+Math.cos(t)*d)),Math.max(100,Math.min(W-100,ref.y+Math.sin(t)*d))]}
 function center(p){let x=0,y=0,m=0;for(const c of p.cells){x+=c.x*c.m;y+=c.y*c.m;m+=c.m}return m?{x:x/m,y:y/m}:{x:cam.x,y:cam.y}}
 function mk(name,color,ai,own){const p={name,color,ai,own,cells:[],dead:false,tx:0,ty:0,rt:0};players.push(p);spawn(p);return p}
-function spawn(p){const q=p.own&&ready?safeSpot(SM,p):near(cam,p.ai?800:0,p.ai?4000:1200);p.dead=false;p.stopped=false;p.sq=null;if(p.ai)p.sk=pickSk();const m0=p.own?SM:150+(R()*250|0);p.cells=[{x:q[0],y:q[1],m:m0,vx:0,vy:0,mt:0,mx:0,my:0,dr:rm(m0)}];p.tx=q[0];p.ty=q[1]}
+function spawn(p){const q=p.own?(ready?safeSpot(SM,p):near(cam,0,1200)):(p.ai?botSpot():near(cam,0,1200));p.wp=null;p.dead=false;p.stopped=false;p.sq=null;if(p.ai)p.sk=pickSk();const m0=p.own?SM:150+(R()*250|0);p.cells=[{x:q[0],y:q[1],m:m0,vx:0,vy:0,mt:0,mx:0,my:0,dr:rm(m0)}];p.tx=q[0];p.ty=q[1];if(p===me&&ready){cam.x=q[0];cam.y=q[1]}}
 me=mk('Tú','#4dabf7',false,true);active=me;cam.x=me.cells[0].x;cam.y=me.cells[0].y;me.dead=true;me.cells=[];
 const PCOL=['#ffb3c1','#ffd6a5','#fdffb6','#caffbf','#9bf6ff','#a0c4ff','#bdb2ff','#ffc6ff','#d0f4de','#fcd5ce'];for(let i=0;i<25;i++)mk(NAMES[i],PCOL[R()*PCOL.length|0],true,false);
 
@@ -145,7 +145,7 @@ function think(p,dt){
  if(flee){p.tx=c.x+fx;p.ty=c.y+fy}
  else if(best){p.tx=best.x;p.ty=best.y;if(bd<250&&mm>best.m*2.6&&p.cells.length<3&&R()<.3)split(p)}
  else{let bf=null,fd=600;for(let gy=gi(c.y-600);gy<=gi(c.y+600);gy++)for(let gx=gi(c.x-600);gx<=gi(c.x+600);gx++)for(const f of pop(gx,gy)){const d=Math.hypot(f.x-c.x,f.y-c.y);if(d<fd){fd=d;bf=f}}
-  if(bf){p.tx=bf.x;p.ty=bf.y}else{p.tx=c.x+(R()-.5)*3000;p.ty=c.y+(R()-.5)*3000}}
+  if(bf){p.tx=bf.x;p.ty=bf.y}else{if(!p.wp||time>p.wt||Math.hypot(p.wp[0]-c.x,p.wp[1]-c.y)<500){p.wp=[400+R()*(W-800),400+R()*(W-800)];p.wt=time+25}p.tx=p.wp[0];p.ty=p.wp[1]}}
 }
 function move(p,dt){p.cells=p.cells.filter(q=>!q.dead);const gc=center(p);
  for(const c of p.cells){
@@ -154,7 +154,7 @@ function move(p,dt){p.cells=p.cells.filter(q=>!q.dead);const gc=center(p);
   const k=Math.pow(.015,dt);c.vx*=k;c.vy*=k;
   if(c.m>100)c.m-=c.m*(.002+(c.m>10000?Math.min(.03,c.m/2e6):0))*dt;
   
-  c.x=Math.max(r,Math.min(W-r,c.x));c.y=Math.max(r,Math.min(W-r,c.y));
+  {const rr0=Math.min(r,W/2-1);c.x=Math.max(rr0,Math.min(W-rr0,c.x));c.y=Math.max(rr0,Math.min(W-rr0,c.y))}
  }
  const cs=p.cells;
  for(let i=0;i<cs.length;i++)for(let j=i+1;j<cs.length;j++){
@@ -179,14 +179,14 @@ function msplitLine(p,n){
  if(!p||p.dead)return;const c0=center(p),raw=(p===active||$('both').checked);
  const tx=raw?cam.x+(mx-CW/2)/cam.z:p.tx,ty=raw?cam.y+(my-CH/2)/cam.z:p.ty;
  let dx=tx-c0.x,dy=ty-c0.y,d=Math.hypot(dx,dy);if(d<1){dx=1;dy=0;d=1}
- const ux=dx/d,uy=dy/d,sid=++lkId,gap=.025,end=time+(n-1)*gap+1;
+ const ux=dx/d,uy=dy/d,sid=++lkId,gap=MSGAP,end=time+(n-1)*gap+MSLOCK;
  p.sq=[];for(let i=0;i<n;i++)p.sq.push({t:time+i*gap,ux,uy,sid,end});runSq(p)}
 function runSq(p){while(p.sq&&p.sq.length&&p.sq[0].t<=time)splitLine(p,p.sq.shift())}
 function splitLine(p,s){
  if(p.dead)return;
  for(const c of p.cells.slice()){if(c.dead||c.m<36||p.cells.length>=MAXC)continue;
   let L=c.lk&&c.lk.sid===s.sid?c.lk:null;if(!L)L=c.lk={ox:c.x,oy:c.y,ux:s.ux,uy:s.uy,sid:s.sid,t:0};L.t=s.end;
-  const mt=time+mtOf(c.m);c.m/=2;c.mt=mt;const v=splitV(c.m);
+  const mt=time+mtOf(c.m);c.m/=2;c.mt=mt;const v=splitV(c.m)*MSBOOST;
   p.cells.push({x:c.x,y:c.y,m:c.m,vx:s.ux*v,vy:s.uy*v,mt,mx:0,my:0,dr:rm(c.m),lk:L})}}
 function eject(p){
  if(!p||p.dead)return;
@@ -204,17 +204,23 @@ function die(p){
  if(active===p||active.dead){const alt=!me.dead?me:(botP&&!botP.dead?botP:null);if(alt)active=alt}
  if(me.dead&&!(botP&&!botP.dead)){showMenu()}
 }
-function eatAll(){
- for(const p of players){if(p.dead||p.minion||p.last>=499990)continue;for(const c of p.cells){const r=rm(c.m);
-  for(let gy=gi(c.y-r);gy<=gi(c.y+r);gy++)for(let gx=gi(c.x-r);gx<=gi(c.x+r);gx++){const b=pop(gx,gy);
-   for(let i=b.length-1;i>=0;i--){const f=b[i];if(f.ow===p&&f.ot>time)continue;if(Math.abs(f.x-c.x)<r&&Math.abs(f.y-c.y)<r&&Math.hypot(f.x-c.x,f.y-c.y)<r){c.m+=f.e?f.m:1;if(!f.e)rq.push([gx,gy,time+45]);b[i]=b[b.length-1];b.pop()}}}}}
+let eatTick=0;
+function eatAll(dt){
+  eatTick++;
+  for(const p of players){if(p.dead||p.minion||p.last>=SPLITM*MAXC)continue;for(const c of p.cells){const r=rm(c.m),ex=p.own?Math.min(40+r*.12,260):0,rr=r+ex;
+   for(let gy=gi(c.y-rr);gy<=gi(c.y+rr);gy++)for(let gx=gi(c.x-rr);gx<=gi(c.x+rr);gx++){const b=pop(gx,gy);
+    for(let i=b.length-1;i>=0;i--){const f=b[i];if(f.ow===p&&f.ot>time)continue;
+     const dx=c.x-f.x,dy=c.y-f.y,d=Math.hypot(dx,dy);
+     if(d<r){c.m+=f.e?f.m:1;if(!f.e)rq.push([gx,gy,time+45]);b[i]=b[b.length-1];b.pop();continue}
+     if(ex&&!f.e&&d<rr&&f.pt!==eatTick){const st=Math.min(d,170*dt);f.x+=dx/d*st;f.y+=dy/d*st;f.pt=eatTick;const nx=gi(f.x),ny=gi(f.y);if(nx!==gx||ny!==gy){b[i]=b[b.length-1];b.pop();pop(nx,ny).push(f)}}
+    }}}}
  for(const p of players){if(p.dead)continue;for(const c of p.cells.slice()){if(c.m<VM*1.15)continue;const full=p.cells.length>=MAXC,r=rm(c.m);for(const v of viruses){if(Math.hypot(c.x-v.x,c.y-v.y)<r-v.r*.25){if(full)c.m+=50;else burst(p,c);relocV(v);break}}}}
- for(const p of players){if(p.dead)continue;for(const c of p.cells.slice()){if(c.m>=22500&&p.cells.length<MAXC){c.m/=2;const a=R()*6.28;c.mt=time+mtOf(c.m);c.vx=Math.cos(a)*-300;c.vy=Math.sin(a)*-300;p.cells.push({x:c.x,y:c.y,m:c.m,vx:Math.cos(a)*500,vy:Math.sin(a)*500,mt:time+mtOf(c.m),mx:0,my:0,dr:rm(c.m)})}}}
+ for(const p of players){if(p.dead)continue;for(const c of p.cells.slice()){if(c.m>=SPLITM&&p.cells.length<MAXC){c.m/=2;const a=R()*6.28;c.mt=time+mtOf(c.m);c.vx=Math.cos(a)*-300;c.vy=Math.sin(a)*-300;p.cells.push({x:c.x,y:c.y,m:c.m,vx:Math.cos(a)*500,vy:Math.sin(a)*500,mt:time+mtOf(c.m),mx:0,my:0,dr:rm(c.m)})}}}
  const al=players.filter(p=>!p.dead);
  for(const a of al)for(const b of al){if(a===b||a.minion)continue;
   for(const ca of a.cells){if(ca.dead)continue;for(const cb of b.cells){if(cb.dead||ca.m<=cb.m*1.25)continue;
    if(Math.hypot(ca.x-cb.x,ca.y-cb.y)<rm(ca.m)-rm(cb.m)*.4){ca.m+=cb.m;cb.dead=true}}}}
- for(const p of al){const tt=tm(p);const cap=p.ai?AIMAX:22500*MAXC;if(tt>cap){const kk=cap/tt;for(const c of p.cells)c.m*=kk}p.last=tm(p);p.cells=p.cells.filter(c=>!c.dead);if(!p.cells.length)die(p)}
+ for(const p of al){const tt=tm(p);const cap=p.ai?AIMAX:SPLITM*MAXC;if(tt>cap){const kk=cap/tt;for(const c of p.cells)c.m*=kk}p.last=tm(p);if(p.own&&p.cells.length)p.lc=center(p);p.cells=p.cells.filter(c=>!c.dead);if(!p.cells.length)die(p)}
 }
 function flyStep(dt){
  const k=Math.pow(.03,dt);
@@ -224,7 +230,7 @@ function flyStep(dt){
   {let hv=false;for(const v of viruses){if(Math.hypot(f.x-v.x,f.y-v.y)<v.r){feedV(v,f);hv=true;break}}if(hv){flying.splice(i,1);continue}}
   if(Math.hypot(f.vx,f.vy)<40){flying.splice(i,1);addF({x:f.x,y:f.y,m:f.m,c:f.c,e:1,ow:f.ow,ot:0});continue}
   let eaten=false;
-  for(const p of players){if(p.dead||p.minion||(p===f.ow&&time<f.t0+.2)||p.last>=499990)continue;for(const c of p.cells){const r=rm(c.m);if(Math.abs(f.x-c.x)<r&&Math.abs(f.y-c.y)<r&&Math.hypot(f.x-c.x,f.y-c.y)<r){c.m+=f.m;eaten=true;break}}if(eaten)break}
+  for(const p of players){if(p.dead||p.minion||(p===f.ow&&time<f.t0+.2)||p.last>=SPLITM*MAXC)continue;for(const c of p.cells){const r=rm(c.m);if(Math.abs(f.x-c.x)<r&&Math.abs(f.y-c.y)<r&&Math.hypot(f.x-c.x,f.y-c.y)<r){c.m+=f.m;eaten=true;break}}if(eaten)break}
   if(eaten)flying.splice(i,1);
  }
 }
@@ -247,12 +253,12 @@ function upd(dt){
  const sa=1-Math.exp(-dt*16);smx+=(mx-smx)*sa;smy+=(my-smy)*sa;const wx=cam.x+(smx-CW/2)/cam.z,wy=cam.y+(smy-CH/2)/cam.z,both=$('both').checked;
  for(const p of players){
   if(p.dead){if(p.ai&&!p.minion&&(p.rt-=dt)<=0)spawn(p);continue}
-  if(p.minion)mnAim(p);else if(p.ai){const c=center(p);if(Math.hypot(c.x-cam.x,c.y-cam.y)>8000){spawn(p);continue}think(p,dt)}
+  if(p.minion)mnAim(p);else if(p.ai){think(p,dt)}
   else if(p===active||both){p.tx=wx;p.ty=wy}
   else{const c=center(p);p.tx=c.x;p.ty=c.y}
   if(p.ai&&!p.minion&&AIG>0)for(const c of p.cells)c.m+=(10+c.m*.03)*AIG*dt;p.hold=!!p.stopped;runSq(p);move(p,dt);for(const c of p.cells)c.dr+=(rm(c.m)-c.dr)*Math.min(1,dt*11);
  }
- mnTick(dt);flyStep(dt);virStep(dt);eatAll();mnClean();for(const v of viruses)if(Math.hypot(v.x-cam.x,v.y-cam.y)>11000)relocV(v);
+ mnTick(dt);flyStep(dt);virStep(dt);eatAll(dt);mnClean();for(const v of viruses)if(Math.hypot(v.x-cam.x,v.y-cam.y)>11000)relocV(v);
  if(!active.dead){const c=center(active),au=autoZoom(active),z=(uz=Math.max(minZ()/au,Math.min(uz,5)),Math.max(minZ(),Math.min(3,au*uz))),k=Math.min(1,dt*8),f=fitC(c);
   cam.x+=(f.x-cam.x)*k;cam.y+=(f.y-cam.y)*k;cam.z*=Math.pow(z/cam.z,Math.min(1,dt*4))}else if(spec){let top=null,tx=-1;for(const p of players){if(p.dead)continue;const t=tm(p);if(t>tx){tx=t;top=p}}if(top){const c=center(top),z=Math.max(minZ(),Math.min(3,autoZoom(top)*uz)),k=Math.min(1,dt*5),f=fitC(c);cam.x+=(f.x-cam.x)*k;cam.y+=(f.y-cam.y)*k;cam.z*=Math.pow(z/cam.z,Math.min(1,dt*4))}}
  while(rq.length&&rq[0][2]<=time){const q=rq.shift(),b=grid[q[1]*GN+q[0]];if(b&&b.length<DENS)b.push({x:Math.min(W-20,(q[0]+R())*GS),y:Math.min(W-20,(q[1]+R())*GS),m:40,c:rc()})}
@@ -284,7 +290,7 @@ function draw(){
   if(p.own){g.save();g.strokeStyle=p===active?'#fff':'#ffffffaa';g.lineWidth=3/cam.z;if(p!==active)g.setLineDash([8/cam.z,6/cam.z]);
    g.beginPath();g.arc(c.x,c.y,r+5/cam.z,0,6.3);g.stroke();g.restore()}
   if(r*cam.z>14){const fs=Math.max(12,r*.42);g.font='700 '+fs+'px system-ui,sans-serif';g.lineWidth=fs*.15;g.strokeStyle='rgba(0,0,0,.6)';g.fillStyle='#fff';
-   g.strokeText(p.name,c.x,c.y-fs*.3);g.fillText(p.name,c.x,c.y-fs*.3);const mf=fs*.7,ms=c.m>=10000?(c.m/1000).toFixed(1)+'k':''+Math.round(c.m);g.font='700 '+mf+'px system-ui,sans-serif';g.lineWidth=mf*.15;g.strokeText(ms,c.x,c.y+fs*.45);g.fillText(ms,c.x,c.y+fs*.45)}
+   g.strokeText(p.name,c.x,c.y-fs*.3);g.fillText(p.name,c.x,c.y-fs*.3);const mf=fs*.7,ms=c.m>=1e6?(c.m/1e6).toFixed(2)+'M':c.m>=10000?(c.m/1000).toFixed(1)+'k':''+Math.round(c.m);g.font='700 '+mf+'px system-ui,sans-serif';g.lineWidth=mf*.15;g.strokeText(ms,c.x,c.y+fs*.45);g.fillText(ms,c.x,c.y+fs*.45)}
  }
 }
 function drawSectors(vx0,vx1,vy0,vy1){
@@ -390,7 +396,7 @@ function setMap(n){W=n;GN=Math.ceil(n/GS);rq.length=0;grid.length=0;const m=Math
 $('mp').onchange=e=>setMap(+e.target.value);
 $('zs').oninput=e=>{uz=Math.exp(+e.target.value)};
 $('vi').onchange=e=>fillV(e.target.checked?12:0);
-$('ag').oninput=e=>{AIG=+e.target.value};$('am').onchange=e=>{AIMAX=Math.max(100,Math.min(500000,+e.target.value||6000))};$('mc').onchange=e=>{MAXC=16;e.target.value=MAXC};$('sm').onchange=e=>{SM=Math.max(20,Math.min(500000,+e.target.value||300))};
+$('ag').oninput=e=>{AIG=+e.target.value};$('am').onchange=e=>{AIMAX=Math.max(100,Math.min(500000,+e.target.value||6000))};$('mc').onchange=e=>{MAXC=16;e.target.value=MAXC};$('sm').onchange=e=>{SM=Math.max(20,Math.min(10000000,+e.target.value||300))};
 $('gear').onclick=()=>$('bt').classList.toggle('open');
 function resetGame(){mnClear();rq.length=0;grid.length=0;flying.length=0;if(botP){players.splice(players.indexOf(botP),1);botP=null}for(const p of players)if(p.ai)spawn(p);me.dead=true;me.cells=[];active=me;fillV($('vi').checked?12:0);play()}
 $('ln').onchange=e=>{lineOn=e.target.checked};
@@ -406,12 +412,25 @@ function drawLines(){
 $('rst').onclick=resetGame;
 function sstep(v){v=v<0?0:v>1?1:v;return v*v*(3-2*v)}
 function autoZoom(p){let R=0;for(const q of p.cells)R+=rm(q.m);return .8*Math.pow(Math.min(64/R,1),0.4)}
-const TB=[10,100,500,1000,2000,5000,9000,10000,22500,50000,100000,250000,500000],tbm=$('tbm');
+const TB=[10,100,500,1000,2000,5000,9000,10000,22500,50000,100000,250000,500000,10000000],tbm=$('tbm');
 tbm.innerHTML='<tr><th>Masa</th><th>Radio</th><th>Diámetro</th></tr>'+TB.map(m=>'<tr data-m="'+m+'"><td>'+m.toLocaleString('es')+'</td><td>'+Math.round(10*Math.sqrt(m)).toLocaleString('es')+'</td><td>'+Math.round(20*Math.sqrt(m)).toLocaleString('es')+'</td></tr>').join('');
 tbm.onclick=e=>{const tr=e.target.closest('tr');if(!tr||!tr.dataset.m)return;SM=+tr.dataset.m;$('sm').value=SM;resetGame()};
 function thin(b){const s=cam.z<.15?6:cam.z<.25?4:cam.z<.4?2:1;return s===1?b:b.filter((f,i)=>f.e||i%s===0)}
 const hh=$('menu').querySelector('h1');hh.style.cursor='pointer';hh.onclick=()=>$('bt').classList.add('open');
-function safeSpot(m0,p){const ob=[me,botP].find(o=>o&&o!==p&&!o.dead&&o.cells.length),ref=ob?center(ob):cam;let best=null,bs=-1e9;for(let i=0;i<40;i++){const q=near(ref,ob?1200:0,ob?2800:3500);let s=pop(gi(q[0]),gi(q[1])).length;for(const v of viruses)if(Math.hypot(v.x-q[0],v.y-q[1])<800){s-=1e4;break}for(const o of players){if(o.dead)continue;for(const c of o.cells){const d=Math.hypot(c.x-q[0],c.y-q[1]);if(c.m>m0*.7&&d<1800)s-=1e4;if(o.own&&o!==p&&d<rm(c.m)+rm(m0)+1500)s-=1e4}}if(s>bs){bs=s;best=q}}return best}
+function safeSpotOld(m0,p){const ob=[me,botP].find(o=>o&&o!==p&&!o.dead&&o.cells.length),ref=ob?center(ob):cam;let best=null,bs=-1e9;for(let i=0;i<40;i++){const q=near(ref,ob?1200:0,ob?2800:3500);let s=pop(gi(q[0]),gi(q[1])).length;for(const v of viruses)if(Math.hypot(v.x-q[0],v.y-q[1])<800){s-=1e4;break}for(const o of players){if(o.dead)continue;for(const c of o.cells){const d=Math.hypot(c.x-q[0],c.y-q[1]);if(c.m>m0*.7&&d<1800)s-=1e4;if(o.own&&o!==p&&d<rm(c.m)+rm(m0)+1500)s-=1e4}}if(s>bs){bs=s;best=q}}return best}
+function botSpot(){let best=null,bd=-1;for(let i=0;i<8;i++){const q=[400+R()*(W-800),400+R()*(W-800)];let d=1e9;for(const o of [me,botP]){if(!o||o.dead)continue;for(const c of o.cells)d=Math.min(d,Math.hypot(c.x-q[0],c.y-q[1]))}if(d>3500)return q;if(d>bd){bd=d;best=q}}return best}
+function safeSpot(m0,p){
+  const ob=[me,botP].find(o=>o&&o!==p&&!o.dead&&o.cells.length);
+  if(p!==me&&ob)return safeSpotOld(m0,p);
+  const from=p.lc,mg=Math.min(1500,W/4);let best=null,bs=-1e9;
+  for(let i=0;i<60;i++){
+   const q=[mg+R()*(W-2*mg),mg+R()*(W-2*mg)];let s=Math.min(pop(gi(q[0]),gi(q[1])).length,20);
+   if(from){const dd=Math.hypot(q[0]-from.x,q[1]-from.y);if(dd<W*.3)s-=1e4;else s+=Math.min(dd,W*.7)/W*5}
+   for(const v of viruses)if(Math.hypot(v.x-q[0],v.y-q[1])<800){s-=1e4;break}
+   let clr=1e9;for(const o of players){if(o.dead||o===p)continue;for(const c of o.cells)if(c.m>m0*.5)clr=Math.min(clr,Math.hypot(c.x-q[0],c.y-q[1])-rm(c.m))}
+   if(clr<2500)s-=1e4;else s+=Math.min(clr,4000)/100;
+   if(s>bs){bs=s;best=q}}
+  return best}
 const mmC=$('mm'),mg=mmC.getContext('2d');mmC.width=mmC.height=300;
 function drawMini(){
  const S=300,sc=S*.92/W,o=(S-S*.92)/2;mg.clearRect(0,0,S,S);
